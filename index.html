@@ -114,6 +114,8 @@ h2{font-size:26px;line-height:1.25;margin:0 0 18px;font-weight:900;text-wrap:bal
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const live = PETS.filter(p => p.show !== false);
 const img = p => 'photos/' + encodeURIComponent(p.photo);
+const alt = p => encodeURIComponent(p.photo);
+const fix = el => { el.onerror = () => { el.onerror = null; el.src = el.dataset.alt; }; };
 const qs = [
   ['放假的時候，你最想做什麼？',[['出門跑跑跳跳','活潑'],['窩在家追劇','宅'],['跟朋友聚會聊天','社交'],['找個高處看風景發呆','悠閒']]],
   ['朋友都說你是哪一種人？',[['全場開心果','開心果'],['超級暖心','暖心'],['冷靜又可靠','冷靜'],['聰明鬼靈精','聰明']]],
@@ -125,7 +127,8 @@ const coupons = COUPONS;
 const $ = id => document.getElementById(id);
 let step = 0, picked = [];
 const show = id => { for (const s of ['start','quiz','result']) $(s).hidden = s !== id; window.scrollTo(0,0); };
-$('peek').innerHTML = live.slice().sort(() => Math.random() - 0.5).slice(0, 6).map(p => `<img src="${img(p)}" alt="${esc(p.name)}">`).join('');
+$('peek').innerHTML = live.slice().sort(() => Math.random() - 0.5).slice(0, 6).map(p => `<img src="${img(p)}" data-alt="${alt(p)}" alt="${esc(p.name)}">`).join('');
+$('peek').querySelectorAll('img').forEach(e => { e.addEventListener('error', () => { if (e.src.indexOf('/photos/') > -1) e.src = e.dataset.alt; }); if (e.complete && !e.naturalWidth) e.src = e.dataset.alt; });
 document.querySelectorAll('[data-store]').forEach(e => e.textContent = STORE);
 document.querySelectorAll('[data-exp]').forEach(e => e.textContent = EXPIRY);
 function ask(){
@@ -159,7 +162,7 @@ function finish(){
   const max = Math.max(...sc);
   const top = live.filter((p, i) => sc[i] === max);
   pick = top[Math.floor(Math.random()*top.length)];
-  $('rimg').src = img(pick); $('rimg').alt = pick.name;
+  $('rimg').dataset.alt = alt(pick); fix($('rimg')); $('rimg').src = img(pick); $('rimg').alt = pick.name;
   $('rtag').textContent = pick.name;
   $('rpers').textContent = pick.line;
   const s = code(), c = coupons[s.t];
