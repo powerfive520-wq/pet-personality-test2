@@ -36,7 +36,7 @@ const PETS = [
   { photo: 'poodle.jpg',       name: '貴賓犬・母',           line: '天生自帶白色挑染，聰明學得快。',           traits: ['社交', '聰明', '美食', '熱情'], show: true },
   { photo: 'frenchie.jpg',     name: '法國鬥牛犬・公',       line: '皺眉大叔臉，其實是愛睡的小暖男。',         traits: ['宅', '自然', '愛睡'], show: true },
   { photo: 'shiba.jpg',        name: '柴犬・公',             line: '歪頭殺專家，獨立又愛乾淨。',               traits: ['活潑', '聰明', '自然', '運動', '觀察'], show: true },
-  { photo: 'maltese-3m.jpg',   name: '瑪爾濟斯・公',         line: '正在養毛的炸毛小獅子，黏人又愛跟前跟後。', traits: ['開心果', '搞怪', '熱情'], show: true },
+  { photo: 'maltese-3m.jpg',   name: '瑪爾濟斯・公',         line: '正在養毛的炸毛小獅子，黏人又愛跟前跟後。', traits: ['開心果', '搞怪', '熱情'], show: false },
   { photo: 'maltese-6m.jpg',   name: '瑪爾濟斯・公',         line: '貼心的小男生，喜歡安靜待在你身邊。',       traits: ['暖心', '顧家', '安靜'], show: true },
   { photo: 'mainecoon.jpg',    name: '緬因貓・母',           line: '店裡最大隻的溫柔巨人，最愛站在高處看風景。', traits: ['悠閒', '冷靜', '顧家', '撒嬌'], show: true },
   { photo: 'selkirk.jpg',      name: '賽爾凱克捲毛貓・母',   line: '捲捲毛配橘色大眼睛，個性穩定好相處。',     traits: ['悠閒', '搞怪', '安靜'], show: true },
